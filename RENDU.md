@@ -44,19 +44,24 @@
 
 9. Sur quels nœuds se trouvent vos 3 réplicas ? Collez la sortie de `kubectl get pods -l app=site -o wide`.
    ```
-
+   NAME                    READY   STATUS             RESTARTS   AGE   IP          NODE               NOMINATED NODE   READINESS GATES
+   site-55dccc9879-f5ldb   0/1     ImagePullBackOff   0          33m   10.42.0.8   k3d-lab-agent-0    <none>           <none>
+   site-6cd7895676-22cbz   1/1     Running            0          34m   10.42.1.7   k3d-lab-agent-1    <none>           <none>
+   site-6cd7895676-497gx   1/1     Running            0          34m   10.42.2.8   k3d-lab-server-0   <none>           <none>
+   site-6cd7895676-x6htv   1/1     Running            0          39m   10.42.0.7   k3d-lab-agent-0    <none>           <none>
    ```
 10. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
-    >
+    > Le pod passe en ErrImagePull, puis ImagePullBackOff. La cause apparaît dans les Events de kubectl describe pod : le tag nginx:9.99 n'existe pas. 
 11. Pendant la panne, le site restait-il accessible ? Pourquoi ?
-    >
+    > Oui car Le rolling update ne supprime les anciens pods que si les nouveaux sont Ready. Les anciens pods en nginx:1.28 ont donc continué à servir le site. 
 
 ## Exercice 6 — Portainer & Mario
 
 12. URL publique de votre Mario :
-    >
+    > https://obscure-dollop-5ggrqx7v6w642jxx-8585.app.github.dev/
 13. Retrouvez le Deployment `mario` en ligne de commande. Portainer et `kubectl` parlent-ils au même composant ? Lequel ?
-    >
+    > Oui, à l'API Server du control plane. Le Deployment mario est un Deployment normal, visible avec kubectl get deploy mario -o yaml. 
+
 
 ## Bonus (facultatif)
 
